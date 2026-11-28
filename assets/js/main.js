@@ -34,10 +34,27 @@ const CATEGORIES = {
 /* Projets alignés sur le CV final. La démo ou le code sont disponibles sur demande. */
 const PROJECTS_FR = [
   {
+    id: 'datahub', cat: 'llm', icon: 'bx-message-square-dots', featured: true,
+    title: 'Assistant IA d\'entreprise « DataHub AI » (Text-to-SQL)',
+    short: "Les utilisateurs non techniques interrogent les données de l'entreprise en langage naturel : SQL validé, résultats et synthèse métier.",
+    context: 'Freelance, en collaboration avec Oussama Digital · avr. – juil. 2026',
+    desc: "Assistant Text-to-SQL de niveau entreprise : génération automatique de requêtes SQL validées à partir de questions en langage naturel, restitution des résultats et synthèse métier rédigée par le LLM. Rôle : architecte et seul développeur.",
+    highlights: [
+      'Intégration multi-LLM (GPT-4o, Claude, Gemini, Llama via Groq) via LangChain : prompting structuré à partir du schéma, personas métier, filtrage des réponses, gestion d\'erreurs',
+      'Couche de sécurité : authentification, validation de chaque requête (lecture seule SELECT / WITH, blocage écriture, DDL et requêtes multiples), secrets hors du code',
+      'Backend SQLAlchemy multi-bases (PostgreSQL, MySQL) : découverte dynamique des schémas, adaptation au dialecte SQL, pool de connexions',
+      'Workflow data engineering sur Databricks : ETL, préparation des données, suivi des expérimentations',
+      'Haute disponibilité : routage hybride (règles pour les questions fréquentes, LLM pour les complexes) et mode dégradé automatique',
+      'Interface Streamlit avec historique, indicateurs métier et métriques de performance ; Docker, Kubernetes, CI/CD',
+    ],
+    metrics: [],
+    stack: ['LangChain', 'GPT-4o', 'Claude', 'Gemini', 'Llama (Groq)', 'SQLAlchemy', 'PostgreSQL', 'MySQL', 'Databricks', 'Streamlit', 'Docker', 'Kubernetes', 'CI/CD'],
+  },
+  {
     id: 'coldchain', cat: 'llm', icon: 'bx-package', featured: true,
     title: 'Agent IA pour la chaîne du froid (Forward Deployed)',
     short: "Agent LangGraph qui croise télémétrie de flotte (SQL Server legacy), météo temps réel et RAG avancé sur les procédures pour guider les dispatchers.",
-    context: 'Freelance, en collaboration avec Oussama Digital · mission Forward Deployed chez le client · mai – août 2026',
+    context: 'Freelance, en collaboration avec Oussama Digital · mission Forward Deployed chez le client · janv. – mars 2026',
     desc: "Un opérateur logistique devait réagir plus vite aux incidents de la chaîne du froid (rupture de température, congestion portuaire, retards) sur une flotte suivie par IoT, à partir d'une base SQL Server ancienne et de procédures (SOP) dispersées. Rôle : architecte et seul développeur ; cadrage et relation client assurés par le fondateur.",
     highlights: [
       "Agent multi-outils LangGraph (nœud de raisonnement + ToolNode, routage conditionnel) : télémétrie de la flotte (SQL), conditions météo et de corridor en temps réel (API Open-Meteo), procédures de conformité (RAG avancé)",
@@ -51,23 +68,6 @@ const PROJECTS_FR = [
     ],
     metrics: [['32 000', 'relevés legacy intégrés'], ['3', 'outils orchestrés']],
     stack: ['LangGraph', 'LangChain', 'GPT-4o', 'DeepSeek', 'Ollama (Qwen 2.5)', 'Pinecone', 'BGE-M3', 'SQL Server', 'SQLAlchemy', 'Docker', 'AWS EC2', 'GitHub Actions', 'LangSmith', 'Streamlit'],
-  },
-  {
-    id: 'datahub', cat: 'llm', icon: 'bx-message-square-dots', featured: true,
-    title: 'Assistant IA d\'entreprise « DataHub AI » (Text-to-SQL)',
-    short: "Les utilisateurs non techniques interrogent les données de l'entreprise en langage naturel : SQL validé, résultats et synthèse métier.",
-    context: 'Freelance, en collaboration avec Oussama Digital · janv. – avr. 2026',
-    desc: "Assistant Text-to-SQL de niveau entreprise : génération automatique de requêtes SQL validées à partir de questions en langage naturel, restitution des résultats et synthèse métier rédigée par le LLM. Rôle : architecte et seul développeur.",
-    highlights: [
-      'Intégration multi-LLM (GPT-4o, Claude, Gemini, Llama via Groq) via LangChain : prompting structuré à partir du schéma, personas métier, filtrage des réponses, gestion d\'erreurs',
-      'Couche de sécurité : authentification, validation de chaque requête (lecture seule SELECT / WITH, blocage écriture, DDL et requêtes multiples), secrets hors du code',
-      'Backend SQLAlchemy multi-bases (PostgreSQL, MySQL) : découverte dynamique des schémas, adaptation au dialecte SQL, pool de connexions',
-      'Workflow data engineering sur Databricks : ETL, préparation des données, suivi des expérimentations',
-      'Haute disponibilité : routage hybride (règles pour les questions fréquentes, LLM pour les complexes) et mode dégradé automatique',
-      'Interface Streamlit avec historique, indicateurs métier et métriques de performance ; Docker, Kubernetes, CI/CD',
-    ],
-    metrics: [],
-    stack: ['LangChain', 'GPT-4o', 'Claude', 'Gemini', 'Llama (Groq)', 'SQLAlchemy', 'PostgreSQL', 'MySQL', 'Databricks', 'Streamlit', 'Docker', 'Kubernetes', 'CI/CD'],
   },
   {
     id: 'rag', cat: 'llm', icon: 'bx-search-alt', featured: true,
@@ -222,10 +222,27 @@ const PROJECTS_FR = [
 /* English version — same projects, same order. */
 const PROJECTS_EN = [
   {
+    id: 'datahub', cat: 'llm', icon: 'bx-message-square-dots', featured: true,
+    title: '“DataHub AI” Enterprise Assistant (Text-to-SQL)',
+    short: "Non-technical users query company data in plain language: validated SQL, results and a business summary.",
+    context: 'Freelance, in collaboration with Oussama Digital · Apr. – Jul. 2026',
+    desc: 'Enterprise-grade Text-to-SQL assistant: validated SQL queries generated from natural-language questions, results returned with an LLM-written business summary. Role: architect and sole developer.',
+    highlights: [
+      'Multi-LLM integration (GPT-4o, Claude, Gemini, Llama via Groq) through LangChain: schema-based structured prompting, business personas, response filtering, error handling',
+      'Security layer: authentication, validation of every query (read-only SELECT / WITH, writes, DDL and multi-statement queries blocked), secrets kept out of the code',
+      'Multi-database SQLAlchemy backend (PostgreSQL, MySQL): dynamic schema discovery, SQL dialect adaptation, connection pooling',
+      'Data engineering workflow on Databricks: ETL, data preparation, experiment tracking',
+      'High availability: hybrid routing (rules for frequent questions, LLM for complex ones) and automatic degraded mode',
+      'Streamlit interface with history, business KPIs and query performance metrics; Docker, Kubernetes, CI/CD',
+    ],
+    metrics: [],
+    stack: ['LangChain', 'GPT-4o', 'Claude', 'Gemini', 'Llama (Groq)', 'SQLAlchemy', 'PostgreSQL', 'MySQL', 'Databricks', 'Streamlit', 'Docker', 'Kubernetes', 'CI/CD'],
+  },
+  {
     id: 'coldchain', cat: 'llm', icon: 'bx-package', featured: true,
     title: 'Cold-Chain AI Agent (Forward Deployed)',
     short: 'LangGraph agent combining fleet telemetry (legacy SQL Server), live weather and advanced RAG over procedures to guide dispatchers.',
-    context: 'Freelance, in collaboration with Oussama Digital · Forward Deployed mission at the client · May – Aug. 2026',
+    context: 'Freelance, in collaboration with Oussama Digital · Forward Deployed mission at the client · Jan. – Mar. 2026',
     desc: 'A logistics operator needed to react faster to cold-chain incidents (temperature breaches, port congestion, delays) on an IoT-tracked fleet, with data in an old SQL Server database and scattered standard operating procedures (SOPs). Role: architect and sole developer; scoping and client relationship handled by the founder.',
     highlights: [
       'LangGraph multi-tool agent (reasoning node + ToolNode, conditional routing): fleet telemetry (SQL), live weather and corridor conditions (Open-Meteo API), compliance procedures (advanced RAG)',
@@ -239,23 +256,6 @@ const PROJECTS_EN = [
     ],
     metrics: [['32,000', 'legacy records integrated'], ['3', 'tools orchestrated']],
     stack: ['LangGraph', 'LangChain', 'GPT-4o', 'DeepSeek', 'Ollama (Qwen 2.5)', 'Pinecone', 'BGE-M3', 'SQL Server', 'SQLAlchemy', 'Docker', 'AWS EC2', 'GitHub Actions', 'LangSmith', 'Streamlit'],
-  },
-  {
-    id: 'datahub', cat: 'llm', icon: 'bx-message-square-dots', featured: true,
-    title: '“DataHub AI” Enterprise Assistant (Text-to-SQL)',
-    short: "Non-technical users query company data in plain language: validated SQL, results and a business summary.",
-    context: 'Freelance, in collaboration with Oussama Digital · Jan. – Apr. 2026',
-    desc: 'Enterprise-grade Text-to-SQL assistant: validated SQL queries generated from natural-language questions, results returned with an LLM-written business summary. Role: architect and sole developer.',
-    highlights: [
-      'Multi-LLM integration (GPT-4o, Claude, Gemini, Llama via Groq) through LangChain: schema-based structured prompting, business personas, response filtering, error handling',
-      'Security layer: authentication, validation of every query (read-only SELECT / WITH, writes, DDL and multi-statement queries blocked), secrets kept out of the code',
-      'Multi-database SQLAlchemy backend (PostgreSQL, MySQL): dynamic schema discovery, SQL dialect adaptation, connection pooling',
-      'Data engineering workflow on Databricks: ETL, data preparation, experiment tracking',
-      'High availability: hybrid routing (rules for frequent questions, LLM for complex ones) and automatic degraded mode',
-      'Streamlit interface with history, business KPIs and query performance metrics; Docker, Kubernetes, CI/CD',
-    ],
-    metrics: [],
-    stack: ['LangChain', 'GPT-4o', 'Claude', 'Gemini', 'Llama (Groq)', 'SQLAlchemy', 'PostgreSQL', 'MySQL', 'Databricks', 'Streamlit', 'Docker', 'Kubernetes', 'CI/CD'],
   },
   {
     id: 'rag', cat: 'llm', icon: 'bx-search-alt', featured: true,
